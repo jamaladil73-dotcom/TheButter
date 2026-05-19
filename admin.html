@@ -186,6 +186,8 @@ body{font-family:'Cairo',sans-serif;background:var(--black);color:var(--white);m
             <div class="field"><label>المنطقة</label><input id="branchArea" placeholder="مثال: شارع الأميرات" /></div>
           </div>
           <div class="field"><label>رقم الهاتف</label><input id="branchPhone" placeholder="07700000000" /></div>
+          <div class="field"><label>رابط الموقع على Google Maps 🗺️</label><input id="branchMap" placeholder="https://maps.google.com/..." /><div style="font-size:11px;color:var(--muted);margin-top:5px">📌 افتح Google Maps ← ابحث عن موقعك ← اضغط مشاركة ← انسخ الرابط</div></div>
+          <div class="field"><label>رابط الموقع على Google Maps 🗺️</label><input id="branchMap" placeholder="https://maps.google.com/..." /><div style="font-size:11px;color:var(--muted);margin-top:5px">📌 افتح Google Maps ← ابحث عن موقع فرعك ← اضغط مشاركة ← انسخ الرابط</div></div>
           <div class="btns-row">
             <button class="btn-save" onclick="saveBranch()">💾 حفظ</button>
             <button class="btn-ghost" onclick="resetBranchForm()">إلغاء</button>
@@ -317,19 +319,19 @@ function saveBranch(){
   if(!name){showNotif('❌ اسم الفرع مطلوب','err');return;}
   const d=getData();if(!d.branches)d.branches=[];
   const editId=document.getElementById('editBranchId').value;
-  const branch={id:editId||uid(),name,area:document.getElementById('branchArea').value.trim(),phone:document.getElementById('branchPhone').value.trim()};
+  const branch={id:editId||uid(),name,area:document.getElementById('branchArea').value.trim(),phone:document.getElementById('branchPhone').value.trim(),mapUrl:document.getElementById('branchMap').value.trim()};
   if(editId){const idx=d.branches.findIndex(b=>b.id===editId);if(idx>-1)d.branches[idx]=branch;}else d.branches.push(branch);
   saveData(d);resetBranchForm();renderBranchList();updateStats();showNotif('✅ تم حفظ الفرع');
 }
 function editBranch(id){
   const d=getData(),b=(d.branches||[]).find(b=>b.id===id);if(!b)return;
-  document.getElementById('editBranchId').value=id;document.getElementById('branchName').value=b.name;document.getElementById('branchArea').value=b.area||'';document.getElementById('branchPhone').value=b.phone||'';document.getElementById('branchFormTitle').textContent='✏️ تعديل الفرع';
+  document.getElementById('editBranchId').value=id;document.getElementById('branchName').value=b.name;document.getElementById('branchArea').value=b.area||'';document.getElementById('branchPhone').value=b.phone||'';document.getElementById('branchMap').value=b.mapUrl||'';document.getElementById('branchFormTitle').textContent='✏️ تعديل الفرع';
 }
 function deleteBranch(id){
   if(!confirm('حذف هذا الفرع؟'))return;
   const d=getData();d.branches=(d.branches||[]).filter(b=>b.id!==id);saveData(d);renderBranchList();updateStats();showNotif('✅ تم الحذف');
 }
-function resetBranchForm(){document.getElementById('editBranchId').value='';document.getElementById('branchName').value='';document.getElementById('branchArea').value='';document.getElementById('branchPhone').value='';document.getElementById('branchFormTitle').textContent='إضافة فرع جديد';}
+function resetBranchForm(){document.getElementById('editBranchId').value='';document.getElementById('branchName').value='';document.getElementById('branchArea').value='';document.getElementById('branchPhone').value='';document.getElementById('branchMap').value='';document.getElementById('branchFormTitle').textContent='إضافة فرع جديد';}
 function renderBranchList(){
   const d=getData(),el=document.getElementById('branchList'),branches=d.branches||[];
   if(!branches.length){el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);font-size:14px">لا توجد فروع بعد</div>';return;}
